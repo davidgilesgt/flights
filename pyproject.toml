@@ -45,6 +45,7 @@ pythonVersion = '3.9'
 
 [dependency-groups]
 dev = [
+    "grpcio-tools>=1.76.0",
     "ipykernel>=6.29.5",
     "pip>=25.0.1",
 ]

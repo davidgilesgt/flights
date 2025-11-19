@@ -60,8 +60,8 @@ class Query:
 @dataclass
 class FlightQuery:
     date: Union[str, Datetime]
-    from_airport: str
-    to_airport: str
+    from_airport: list[str]
+    to_airport: list[str]
     max_stops: Optional[int] = None
     airlines: Optional[list[str]] = None
 
@@ -71,13 +71,16 @@ class FlightQuery:
         else:
             date = self.date.strftime("%Y-%m-%d")
 
-        return FlightData(
+        fd = FlightData(
             date=date,
-            from_airport=Airport(airport=self.from_airport),
-            to_airport=Airport(airport=self.to_airport),
             max_stops=self.max_stops,
             airlines=self.airlines,
         )
+        
+        fd.from_airport.extend([Airport(airport=code) for code in self.from_airport])
+        fd.to_airport.extend([Airport(airport=code) for code in self.to_airport])
+        
+        return fd
 
     def _setmaxstops(self, m: Optional[int] = None) -> "FlightQuery":
         if m is not None:
